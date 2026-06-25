@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEFrotas – Escola de Educação em Frotas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --azul:     #0A2240;
+      --azul-med: #0D3362;
+      --laranja:  #E8600A;
+      --laranja2: #FF7A1F;
+      --branco:   #FFFFFF;
+      --cinza-bg: #F4F6FA;
+      --cinza-txt:#4A5568;
+      --cinza-brd:#DDE2EC;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--azul); background: var(--branco); }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--azul);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw; height: 68px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.75rem; font-weight: 900;
+      color: var(--branco); letter-spacing: 1px; text-decoration: none;
+    }
+    .logo span { color: var(--laranja); }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--laranja);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 22px; height: 22px; fill: white; }
+
+    nav { display: flex; gap: 2rem; }
+    nav a {
+      color: rgba(255,255,255,.82); text-decoration: none;
+      font-size: .875rem; font-weight: 500; letter-spacing: .4px;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--laranja2); }
+
+    .btn-header {
+      background: var(--laranja); color: var(--branco);
+      padding: .5rem 1.25rem; border-radius: 4px;
+      font-size: .875rem; font-weight: 600; text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-header:hover { background: var(--laranja2); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--azul) 0%, var(--azul-med) 60%, #103a6e 100%);
+      min-height: 88vh;
+      display: flex; align-items: center;
+      padding: 5rem 6vw;
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; right: -60px; top: -60px;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,96,10,.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center; width: 100%; max-width: 1200px; margin: 0 auto;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: var(--laranja); color: var(--branco);
+      font-size: .7rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; padding: .25rem .75rem;
+      border-radius: 2px; margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      font-weight: 900; color: var(--branco);
+      line-height: 1.05; margin-bottom: 1.25rem;
+      text-transform: uppercase;
+    }
+    .hero h1 em { color: var(--laranja); font-style: normal; }
+    .hero p {
+      color: rgba(255,255,255,.78); font-size: 1rem; line-height: 1.7;
+      max-width: 480px; margin-bottom: 2rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--laranja); color: var(--branco);
+      padding: .85rem 2rem; border-radius: 4px;
+      font-weight: 700; font-size: .95rem; text-decoration: none;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--laranja2); transform: translateY(-1px); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.4); color: var(--branco);
+      padding: .85rem 2rem; border-radius: 4px;
+      font-weight: 600; font-size: .95rem; text-decoration: none;
+      transition: border-color .2s;
+    }
+    .btn-outline:hover { border-color: var(--laranja2); }
+
+    /* hero stats */
+    .hero-stats {
+      display: flex; gap: 2rem; margin-top: 2.5rem;
+      padding-top: 2rem; border-top: 1px solid rgba(255,255,255,.15);
+    }
+    .stat-item { }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem; font-weight: 800; color: var(--laranja); line-height: 1;
+    }
+    .stat-label { font-size: .75rem; color: rgba(255,255,255,.6); margin-top: .2rem; }
+
+    /* hero visual */
+    .hero-visual {
+      position: relative; display: flex; justify-content: center; align-items: center;
+    }
+    .hero-card {
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px; padding: 2rem;
+      backdrop-filter: blur(12px);
+      width: 100%; max-width: 400px;
+    }
+    .hero-card-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--laranja);
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.25rem;
+    }
+    .course-list-item {
+      display: flex; align-items: center; gap: .75rem;
+      padding: .75rem 0; border-bottom: 1px solid rgba(255,255,255,.08);
+      color: rgba(255,255,255,.88); font-size: .875rem;
+    }
+    .course-list-item:last-child { border-bottom: none; }
+    .course-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--laranja); flex-shrink: 0;
+    }
+    .badge-new {
+      margin-left: auto; background: var(--laranja);
+      color: white; font-size: .65rem; font-weight: 700;
+      padding: .1rem .45rem; border-radius: 2px; letter-spacing: .5px;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5rem 6vw; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: .7rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--laranja);
+      margin-bottom: .6rem;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; text-transform: uppercase;
+      color: var(--azul); line-height: 1.1; margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: var(--cinza-txt); font-size: .95rem; line-height: 1.7;
+      max-width: 560px; margin-bottom: 3rem;
+    }
+
+    /* ── NÚMEROS ── */
+    .numeros { background: var(--azul); }
+    .numeros .section-title { color: white; }
+    .numeros .section-sub { color: rgba(255,255,255,.6); }
+    .num-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+    }
+    .num-card {
+      text-align: center; padding: 2rem 1rem;
+      border: 1px solid rgba(255,255,255,.1); border-radius: 10px;
+    }
+    .num-val {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 3.5rem; font-weight: 900; color: var(--laranja); line-height: 1;
+    }
+    .num-desc { color: rgba(255,255,255,.65); font-size: .875rem; margin-top: .5rem; }
+
+    /* ── CURSOS ── */
+    .cursos { background: var(--cinza-bg); }
+    .cursos-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem;
+    }
+    .curso-card {
+      background: var(--branco); border-radius: 10px;
+      overflow: hidden; border: 1px solid var(--cinza-brd);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .curso-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(10,34,64,.1); }
+    .curso-thumb {
+      height: 140px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+    .t1 { background: linear-gradient(135deg,#0A2240,#0D3362); }
+    .t2 { background: linear-gradient(135deg,#7B2D00,#E8600A); }
+    .t3 { background: linear-gradient(135deg,#003D1F,#0A7A40); }
+    .t4 { background: linear-gradient(135deg,#1A006E,#4B25B0); }
+    .t5 { background: linear-gradient(135deg,#6B0000,#C0392B); }
+    .t6 { background: linear-gradient(135deg,#004D60,#0097B2); }
+    .curso-body { padding: 1.25rem 1.5rem 1.5rem; }
+    .curso-tag {
+      font-size: .65rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--laranja);
+      background: #FFF0E6; padding: .2rem .55rem; border-radius: 2px;
+      display: inline-block; margin-bottom: .75rem;
+    }
+    .curso-nome {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--azul);
+      text-transform: uppercase; margin-bottom: .5rem;
+    }
+    .curso-desc { font-size: .825rem; color: var(--cinza-txt); line-height: 1.6; margin-bottom: 1rem; }
+    .curso-meta {
+      display: flex; gap: 1rem;
+      font-size: .75rem; color: var(--cinza-txt);
+      border-top: 1px solid var(--cinza-brd); padding-top: 1rem;
+    }
+    .curso-meta span { display: flex; align-items: center; gap: .3rem; }
+
+    /* ── METODOLOGIA ── */
+    .metod { background: var(--branco); }
+    .metod-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .metod-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .metod-item {
+      display: flex; gap: 1.25rem; align-items: flex-start;
+    }
+    .metod-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.2rem; font-weight: 900; color: var(--laranja);
+      line-height: 1; min-width: 42px;
+    }
+    .metod-item h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.05rem; font-weight: 700; text-transform: uppercase;
+      color: var(--azul); margin-bottom: .35rem;
+    }
+    .metod-item p { font-size: .875rem; color: var(--cinza-txt); line-height: 1.65; }
+
+    .metod-box {
+      background: var(--azul); border-radius: 16px; padding: 2.5rem;
+      color: white;
+    }
+    .metod-box-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem; font-weight: 800; text-transform: uppercase;
+      color: var(--laranja); margin-bottom: 1.5rem;
+    }
+    .metod-feature {
+      display: flex; align-items: flex-start; gap: .75rem;
+      padding: .875rem 0; border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .metod-feature:last-child { border-bottom: none; }
+    .metod-feature-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: rgba(232,96,10,.2); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+    .metod-feature-text h5 {
+      font-size: .875rem; font-weight: 600; color: white; margin-bottom: .2rem;
+    }
+    .metod-feature-text p { font-size: .8rem; color: rgba(255,255,255,.6); line-height: 1.5; }
+
+    /* ── DIFERENCIAIS ── */
+    .dif { background: var(--cinza-bg); }
+    .dif-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .dif-card {
+      background: var(--branco); border-radius: 10px; padding: 2rem;
+      border-left: 4px solid var(--laranja);
+      border-top: 1px solid var(--cinza-brd);
+      border-right: 1px solid var(--cinza-brd);
+      border-bottom: 1px solid var(--cinza-brd);
+    }
+    .dif-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .dif-card h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+      color: var(--azul); margin-bottom: .5rem;
+    }
+    .dif-card p { font-size: .875rem; color: var(--cinza-txt); line-height: 1.65; }
+
+    /* ── PARA EMPRESAS ── */
+    .empresas {
+      background: linear-gradient(135deg, var(--laranja) 0%, #C84E00 100%);
+      padding: 5rem 6vw;
+    }
+    .empresas-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .empresas h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900; text-transform: uppercase;
+      color: white; line-height: 1.1; margin-bottom: 1rem;
+    }
+    .empresas p { color: rgba(255,255,255,.85); line-height: 1.7; margin-bottom: 2rem; }
+    .btn-white {
+      background: white; color: var(--laranja);
+      padding: .9rem 2rem; border-radius: 4px;
+      font-weight: 700; font-size: .95rem; text-decoration: none;
+      display: inline-block; transition: transform .15s;
+    }
+    .btn-white:hover { transform: translateY(-2px); }
+    .emp-items { display: flex; flex-direction: column; gap: 1rem; }
+    .emp-item {
+      background: rgba(255,255,255,.15); border-radius: 10px; padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem; color: white;
+    }
+    .emp-item-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(255,255,255,.2); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
+    }
+    .emp-item h5 { font-weight: 600; font-size: .9rem; margin-bottom: .2rem; }
+    .emp-item p { font-size: .8rem; opacity: .8; }
+
+    /* ── DEPOIMENTOS ── */
+    .depo { background: var(--branco); }
+    .depo-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .depo-card {
+      background: var(--cinza-bg); border-radius: 10px; padding: 1.75rem;
+      border: 1px solid var(--cinza-brd);
+    }
+    .depo-stars { color: var(--laranja); font-size: 1rem; margin-bottom: 1rem; }
+    .depo-texto {
+      font-size: .875rem; color: var(--cinza-txt);
+      line-height: 1.7; font-style: italic; margin-bottom: 1.25rem;
+    }
+    .depo-autor { display: flex; align-items: center; gap: .75rem; }
+    .depo-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--azul); display: flex; align-items: center; justify-content: center;
+      font-family: 'Barlow Condensed', sans-serif; font-size: 1rem;
+      font-weight: 800; color: var(--laranja);
+    }
+    .depo-nome { font-size: .875rem; font-weight: 600; color: var(--azul); }
+    .depo-cargo { font-size: .75rem; color: var(--cinza-txt); }
+
+    /* ── INSCRIÇÃO CTA ── */
+    .cta-section { background: var(--cinza-bg); padding: 5rem 6vw; }
+    .cta-box {
+      max-width: 800px; margin: 0 auto; text-align: center;
+    }
+    .cta-box .section-title { color: var(--azul); }
+    .cta-box p { color: var(--cinza-txt); margin-bottom: 2.5rem; }
+    .cta-form {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    }
+    .cta-input {
+      flex: 1; min-width: 200px; max-width: 280px;
+      padding: .85rem 1.1rem; border-radius: 4px;
+      border: 1.5px solid var(--cinza-brd); font-size: .9rem;
+      font-family: 'Inter', sans-serif; color: var(--azul);
+      outline: none; transition: border-color .2s;
+    }
+    .cta-input:focus { border-color: var(--laranja); }
+    .cta-input::placeholder { color: #aaa; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--azul); color: rgba(255,255,255,.7); padding: 4rem 6vw 2rem; }
+    .footer-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-brand p { font-size: .85rem; line-height: 1.7; margin-top: .75rem; margin-bottom: 1.25rem; }
+    .footer-col h5 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: .8rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.5px; color: rgba(255,255,255,.4);
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: .55rem; }
+    .footer-col a { color: rgba(255,255,255,.7); text-decoration: none; font-size: .875rem; transition: color .2s; }
+    .footer-col a:hover { color: var(--laranja2); }
+    .footer-social { display: flex; gap: .75rem; }
+    .social-btn {
+      width: 36px; height: 36px; border-radius: 6px;
+      background: rgba(255,255,255,.08);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; text-decoration: none;
+      transition: background .2s;
+    }
+    .social-btn:hover { background: var(--laranja); }
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .8rem;
+    }
+    .footer-bottom a { color: var(--laranja2); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:900px){
+      nav { display: none; }
+      .hero-grid, .metod-grid, .empresas-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .num-grid { grid-template-columns: repeat(2,1fr); }
+      .cursos-grid, .dif-grid, .depo-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width:600px){
+      .footer-grid { grid-template-columns: 1fr; }
+      .num-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stats { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <img src="DEFrotas_Logo.png" alt="DEFrotas" style="height:44px;width:auto;" />
+  </a>
+  <nav>
+    <a href="#cursos">Cursos</a>
+    <a href="#metodologia">Metodologia</a>
+    <a href="#empresas">Para Empresas</a>
+    <a href="#diferenciais">Diferenciais</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a href="#inscricao" class="btn-header">Inscreva-se</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="hero-eyebrow">Escola de Educação em Frotas</span>
+      <h1>Forme <em>profissionais</em> que movem o Brasil</h1>
+      <p>Frota que não tem número, tem prejuízo. A DEFrotas forma mecânicos, analistas e gestores com conhecimento técnico real — in company, dentro da sua empresa, sem parar a operação.</p>
+      <div class="hero-btns">
+        <a href="#cursos" class="btn-primary">Ver Cursos</a>
+        <a href="#empresas" class="btn-outline">Soluções para Empresas</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">+500</div>
+          <div class="stat-label">Profissionais formados</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">17+</div>
+          <div class="stat-label">Anos de experiência</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Cursos disponíveis</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-title">🎓 Próximas turmas</div>
+        <div class="course-list-item"><div class="course-dot"></div>Diesel Avançado – Módulo I<span class="badge-new">NOVO</span></div>
+        <div class="course-list-item"><div class="course-dot"></div>Gestão de Custos de Frota</div>
+        <div class="course-list-item"><div class="course-dot"></div>Direção Econômica e Segura<span class="badge-new">EAD</span></div>
+        <div class="course-list-item"><div class="course-dot"></div>Inspeção Veicular – NBR</div>
+        <div class="course-list-item"><div class="course-dot"></div>Rastreamento e Telemetria<span class="badge-new">NOVO</span></div>
+        <div class="course-list-item"><div class="course-dot"></div>Liderança para Supervisores</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<section class="numeros">
+  <div class="section-inner">
+    <div class="section-eyebrow" style="color:rgba(255,255,255,.5)">Resultados que falam por si</div>
+    <div class="section-title" style="color:white;margin-bottom:2.5rem">Impacto real nas frotas do Sul do Brasil</div>
+    <div class="num-grid">
+      <div class="num-card"><div class="num-val">R$1,2M</div><div class="num-desc">Economizados por clientes<br>em custos de frota</div></div>
+      <div class="num-card"><div class="num-val">94%</div><div class="num-desc">Índice de satisfação<br>dos alunos</div></div>
+      <div class="num-card"><div class="num-val">38%</div><div class="num-desc">Redução média de<br>sinistros após treinamento</div></div>
+      <div class="num-card"><div class="num-val">80h</div><div class="num-desc">Carga horária do curso<br>flagship de mecânica</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CURSOS -->
+<section class="cursos" id="cursos">
+  <div class="section-inner">
+    <div class="section-eyebrow">Portfólio de Cursos</div>
+    <div class="section-title">Aprenda com quem vive a frota</div>
+    <div class="section-sub">Não adianta pegar o melhor motorista e colocar atrás de uma mesa. Gerir frota exige formação técnica. Isso é o que ensinamos.</div>
+    <div class="cursos-grid">
+      <div class="curso-card">
+        <div class="curso-thumb t2">🔧</div>
+        <div class="curso-body">
+          <div class="curso-tag">Mecânica</div>
+          <div class="curso-nome">Motor Diesel – Do Básico ao Avançado</div>
+          <div class="curso-desc">Diagnóstico, manutenção preventiva e corretiva em motores ciclo diesel. Common Rail, turbocompressores e sistemas de injeção modernos.</div>
+          <div class="curso-meta">
+            <span>🕐 80 horas</span>
+            <span>📍 Presencial</span>
+            <span>📋 Certificado</span>
+          </div>
+        </div>
+      </div>
+      <div class="curso-card">
+        <div class="curso-thumb t1">📊</div>
+        <div class="curso-body">
+          <div class="curso-tag">Gestão</div>
+          <div class="curso-nome">Gestão de Custos e KPIs de Frota</div>
+          <div class="curso-desc">Indicadores essenciais: CPK, custo por hora, disponibilidade, MTBF e MTTR. Planilhas práticas e metodologias de análise financeira.</div>
+          <div class="curso-meta">
+            <span>🕐 40 horas</span>
+            <span>💻 EAD</span>
+            <span>📋 Certificado</span>
+          </div>
+        </div>
+      </div>
+      <div class="curso-card">
+        <div class="curso-thumb t3">🚛</div>
+        <div class="curso-body">
+          <div class="curso-tag">Operação</div>
+          <div class="curso-nome">Direção Econômica e Segura</div>
+          <div class="curso-desc">Técnicas de condução que reduzem consumo, desgaste mecânico e acidentes. Telemetria na prática e interpretação de dados de desempenho.</div>
+          <div class="curso-meta">
+            <span>🕐 24 horas</span>
+            <span>💻 EAD + Prático</span>
+            <span>📋 Certificado</span>
+          </div>
+        </div>
+      </div>
+      <div class="curso-card">
+        <div class="curso-thumb t6">🔍</div>
+        <div class="curso-body">
+          <div class="curso-tag">Inspeção</div>
+          <div class="curso-nome">Inspeção Veicular – Normas e Procedimentos</div>
+          <div class="curso-desc">Procedimentos de vistoria, checklist operacional, legislação vigente e atribuições do inspetor de frota. Voltado a profissionais da área pública e privada.</div>
+          <div class="curso-meta">
+            <span>🕐 32 horas</span>
+            <span>📍 Presencial</span>
+            <span>📋 Certificado</span>
+          </div>
+        </div>
+      </div>
+      <div class="curso-card">
+        <div class="curso-thumb t4">📡</div>
+        <div class="curso-body">
+          <div class="curso-tag">Tecnologia</div>
+          <div class="curso-nome">Rastreamento, Telemetria e CAN Bus</div>
+          <div class="curso-desc">Uso estratégico de dados de rastreamento, interpretação de sinais CAN Bus, integração com sistemas de gestão e tomada de decisão baseada em dados.</div>
+          <div class="curso-meta">
+            <span>🕐 16 horas</span>
+            <span>💻 EAD</span>
+            <span>📋 Certificado</span>
+          </div>
+        </div>
+      </div>
+      <div class="curso-card">
+        <div class="curso-thumb t5">👷</div>
+        <div class="curso-body">
+          <div class="curso-tag">Liderança</div>
+          <div class="curso-nome">Supervisão e Liderança em Manutenção</div>
+          <div class="curso-desc">Gestão de equipes de mecânicos, planejamento de manutenção, comunicação com direção e cultura de segurança em oficinas de frota.</div>
+          <div class="curso-meta">
+            <span>🕐 20 horas</span>
+            <span>📍 Presencial</span>
+            <span>📋 Certificado</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METODOLOGIA -->
+<section class="metod" id="metodologia">
+  <div class="section-inner">
+    <div class="metod-grid">
+      <div>
+        <div class="section-eyebrow">Como ensinamos</div>
+        <div class="section-title">Metodologia focada em resultado prático</div>
+        <div class="section-sub">Não ensinamos teoria pela teoria. Cada módulo foi desenhado para ser aplicado na segunda-feira de manhã.</div>
+        <div class="metod-list">
+          <div class="metod-item">
+            <div class="metod-num">01</div>
+            <div>
+              <h4>Diagnóstico inicial</h4>
+              <p>Levantamento do perfil da frota, dos processos existentes e das principais dores da empresa antes de iniciar o treinamento.</p>
+            </div>
+          </div>
+          <div class="metod-item">
+            <div class="metod-num">02</div>
+            <div>
+              <h4>Conteúdo aplicado</h4>
+              <p>Estudos de caso reais, simulações em veículos e planilhas que o aluno leva para usar no trabalho imediatamente.</p>
+            </div>
+          </div>
+          <div class="metod-item">
+            <div class="metod-num">03</div>
+            <div>
+              <h4>Avaliação e certificação</h4>
+              <p>Avaliação prática e teórica com emissão de certificado de conclusão válido no mercado de trabalho.</p>
+            </div>
+          </div>
+          <div class="metod-item">
+            <div class="metod-num">04</div>
+            <div>
+              <h4>Suporte pós-curso</h4>
+              <p>Canal direto com o instrutor por 30 dias após a conclusão para tirar dúvidas da aplicação prática.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="metod-box">
+          <div class="metod-box-title">Por que a DEFrotas?</div>
+          <div class="metod-feature">
+            <div class="metod-feature-icon">🏭</div>
+            <div class="metod-feature-text">
+              <h5>Instrutor com experiência real de campo</h5>
+              <p>Mais de 17 anos em frotas pesadas, manutenção diesel, gestão de equipes e consultoria.</p>
+            </div>
+          </div>
+          <div class="metod-feature">
+            <div class="metod-feature-icon">🎯</div>
+            <div class="metod-feature-text">
+              <h5>Conteúdo específico para frotas</h5>
+              <p>Nada genérico. Cada curso foi construído para o contexto real de transportadoras, prefeituras e empresas com frota própria.</p>
+            </div>
+          </div>
+          <div class="metod-feature">
+            <div class="metod-feature-icon">💰</div>
+            <div class="metod-feature-text">
+              <h5>Retorno financeiro mensurável</h5>
+              <p>Ensinamos a calcular e demonstrar o ROI do treinamento para a diretoria da empresa.</p>
+            </div>
+          </div>
+          <div class="metod-feature">
+            <div class="metod-feature-icon">📱</div>
+            <div class="metod-feature-text">
+              <h5>Formatos flexíveis</h5>
+              <p>Presencial, EAD ou in company na sede da empresa. Turmas abertas ou fechadas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="dif" id="diferenciais">
+  <div class="section-inner">
+    <div class="section-eyebrow">Nossos diferenciais</div>
+    <div class="section-title">O que nos separa do genérico</div>
+    <div class="section-sub">Treinamento de frota que resolve problema real — não papel na parede.</div>
+    <div class="dif-grid">
+      <div class="dif-card"><div class="dif-icon">🔩</div><h4>Manutenção Diesel Real</h4><p>Instrutores que já colocaram a mão no motor. Conteúdo técnico desenvolvido por quem viveu a oficina por décadas.</p></div>
+      <div class="dif-card"><div class="dif-icon">📈</div><h4>Foco em Redução de Custo</h4><p>Cada curso conecta o aprendizado técnico ao impacto financeiro. O aluno sai sabendo quanto vai economizar.</p></div>
+      <div class="dif-card"><div class="dif-icon">🏢</div><h4>In Company sem Complicação</h4><p>Levamos o treinamento até a empresa com logística simplificada, material incluso e turma personalizada.</p></div>
+      <div class="dif-card"><div class="dif-icon">📜</div><h4>Certificação Reconhecida</h4><p>Certificados emitidos pela DEFrotas com carga horária discriminada e conteúdo validado por especialistas.</p></div>
+      <div class="dif-card"><div class="dif-icon">🤝</div><h4>Parceria de Longo Prazo</h4><p>Não somos apenas um curso. Somos o parceiro de capacitação contínua da sua frota, com plano anual de treinamento.</p></div>
+      <div class="dif-card"><div class="dif-icon">⚡</div><h4>Aplicação Imediata</h4><p>Metodologia prática: o que é ensinado na segunda pode ser aplicado na terça. Sem teoria que não cabe no mundo real.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA EMPRESAS -->
+<section class="empresas" id="empresas">
+  <div class="empresas-inner">
+    <div>
+      <h2>Treinamento <br>corporativo para<br>a sua frota</h2>
+      <p>Desenvolvemos planos de capacitação customizados para empresas de transporte, logística e organizações com frota própria. Do motorista ao gestor, do pátio à diretoria.</p>
+      <a href="#inscricao" class="btn-white">Solicitar proposta gratuita</a>
+    </div>
+    <div class="emp-items">
+      <div class="emp-item"><div class="emp-item-icon">🚌</div><div><h5>Transportadoras e Logística</h5><p>Capacitação de motoristas, mecânicos e supervisores de manutenção.</p></div></div>
+      <div class="emp-item"><div class="emp-item-icon">🏛️</div><div><h5>Prefeituras e Órgãos Públicos</h5><p>Treinamento para gestores de frota municipal e agentes de inspeção veicular.</p></div></div>
+      <div class="emp-item"><div class="emp-item-icon">🏗️</div><div><h5>Construtoras e Mineradoras</h5><p>Frotas off-road, máquinas pesadas e manutenção em campo remoto.</p></div></div>
+      <div class="emp-item"><div class="emp-item-icon">🚐</div><div><h5>Frotas Utilitárias Corporativas</h5><p>Política de frota, checklist de uso e redução de sinistros para frotas leves.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depo" id="depoimentos">
+  <div class="section-inner">
+    <div class="section-eyebrow">Depoimentos</div>
+    <div class="section-title">Quem passou pela DEFrotas</div>
+    <div class="section-sub">Profissionais que transformaram sua carreira e empresas que transformaram seus resultados.</div>
+    <div class="depo-grid">
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <div class="depo-texto">"O curso de Gestão de Custos mudou a forma como apresento resultados para a diretoria. Em 3 meses reduzi o CPK da frota em 22%. Conteúdo direto ao ponto, sem enrolação."</div>
+        <div class="depo-autor"><div class="depo-avatar">RM</div><div><div class="depo-nome">Ricardo M.</div><div class="depo-cargo">Gerente de Frota – Transportadora</div></div></div>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <div class="depo-texto">"Fiz o in company para minha equipe de mecânicos. O instrutor conhece o chão de oficina de verdade. Os caras saíram motivados e com ferramentas para trabalhar melhor."</div>
+        <div class="depo-autor"><div class="depo-avatar">PC</div><div><div class="depo-nome">Paulo C.</div><div class="depo-cargo">Diretor de Operações – Logística RS</div></div></div>
+      </div>
+      <div class="depo-card">
+        <div class="depo-stars">★★★★★</div>
+        <div class="depo-texto">"Trabalhei 12 anos como motorista e nunca tinha tido um treinamento tão completo sobre direção econômica. Agora entendo os relatórios de telemetria e sei como melhorar meu desempenho."</div>
+        <div class="depo-autor"><div class="depo-avatar">JS</div><div><div class="depo-nome">João S.</div><div class="depo-cargo">Motorista – Frota Pesada</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA INSCRIÇÃO -->
+<section class="cta-section" id="inscricao">
+  <div class="cta-box">
+    <div class="section-eyebrow" style="text-align:center">Comece agora</div>
+    <div class="section-title" style="text-align:center">Dê o próximo passo na sua carreira ou na sua frota</div>
+    <p style="text-align:center">Receba o catálogo completo de cursos, datas de turmas e condições especiais para empresas.</p>
+    <div class="cta-form">
+      <input class="cta-input" type="text" placeholder="Seu nome" />
+      <input class="cta-input" type="email" placeholder="E-mail profissional" />
+      <input class="cta-input" type="tel" placeholder="WhatsApp" />
+      <a href="https://wa.me/5551984396762?text=Ol%C3%A1+Daniele%2C+quero+saber+mais+sobre+os+cursos+DEFrotas" class="btn-primary" target="_blank">Quero saber mais</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contato">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" style="display:inline-flex;margin-bottom:.5rem;">
+        <img src="DEFrotas_Logo.png" alt="DEFrotas" style="height:40px;width:auto;" />
+      </a>
+      <p>A escola de educação corporativa especializada em frotas pesadas. Porto Alegre / Canoas – RS.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="#" title="LinkedIn">💼</a>
+        <a class="social-btn" href="#" title="Instagram">📷</a>
+        <a class="social-btn" href="#" title="WhatsApp">💬</a>
+        <a class="social-btn" href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Cursos</h5>
+      <ul>
+        <li><a href="#">Motor Diesel</a></li>
+        <li><a href="#">Gestão de Frota</a></li>
+        <li><a href="#">Direção Econômica</a></li>
+        <li><a href="#">Inspeção Veicular</a></li>
+        <li><a href="#">Telemetria</a></li>
+        <li><a href="#">Liderança</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Institucional</h5>
+      <ul>
+        <li><a href="#">Sobre a DEFrotas</a></li>
+        <li><a href="#">Metodologia</a></li>
+        <li><a href="#">Instrutores</a></li>
+        <li><a href="#">Parcerias</a></li>
+        <li><a href="#">Imprensa</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contato</h5>
+      <ul>
+        <li><a href="#">📍 Canoas / Porto Alegre – RS</a></li>
+        <li><a href="https://wa.me/5551984396762">📱 Daniele – (51) 98439-6762</a></li>
+        <li><a href="mailto:defrotasescola@gmail.com">✉️ defrotasescola@gmail.com</a></li>
+        <li><a href="#">🕐 Seg–Sex: 8h–18h</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 DEFrotas – Todos os direitos reservados</span>
+    <span>Desenvolvido com ❤️ por <a href="#">Lucas OC Frotas</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
